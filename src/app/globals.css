@@ -49,7 +49,19 @@
 }
 
 :root {
-  /* ─── ブランドカラー ───────────────────────────────────── */
+  /* ━━ 色の役割定義（1色1役）━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   *  Brand   #0d9488  → ロゴバッジのみ
+   *  Action  #0284c7  → CTAボタン・インタラクティブリンク（唯一）
+   *  Notice  #dc2626  → NEWバッジのみ
+   *  Muted   #64748b  → 補足テキスト・日付
+   *  Discord #5865F2  → Discordブランド色のみ
+   * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  --color-brand:   #0d9488;
+  --color-action:  #0284c7;
+  --color-notice:  #dc2626;
+  --color-muted:   #64748b;
+
+  /* 後方互換（既存 Tailwind クラスへの影響を最小化） */
   --brand-primary: #0d9488;
   --brand-primary-dark: #0f766e;
   --brand-accent: #10b981;
@@ -244,82 +256,62 @@
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Float / Drift アニメーション
-   常に「街が動いている」流動的な演出に使用
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-/* ゆっくり上下に浮遊（Hero 装飾などに使用） */
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-12px); }
-}
-
-/* ゆっくり左右に漂う */
-@keyframes drift-x {
-  0%, 100% { transform: translateX(0); }
-  50%       { transform: translateX(10px); }
-}
-
-/* ゆっくり拡大縮小（呼吸するような動き） */
-@keyframes breathe {
-  0%, 100% { transform: scale(1); }
-  50%       { transform: scale(1.03); }
-}
-
-/* 回転しながら浮遊 */
-@keyframes float-rotate {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  33%       { transform: translateY(-8px) rotate(1deg); }
-  66%       { transform: translateY(-4px) rotate(-1deg); }
-}
-
-/* アニメーションクラス（speed variant 付き） */
-.animate-float-slow   { animation: float-y 6s ease-in-out infinite; }
-.animate-float-medium { animation: float-y 4s ease-in-out infinite; }
-.animate-drift-slow   { animation: drift-x 8s ease-in-out infinite; }
-.animate-breathe      { animation: breathe 5s ease-in-out infinite; }
-.animate-float-rotate { animation: float-rotate 7s ease-in-out infinite; }
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    カードホバースタイル
-   各カードコンポーネントで group クラスと組み合わせて使用
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 /*
-  テキスト色反転ホバー
-  使い方: className="card-text-invert" を付けたブロックを
-          group クラスの親要素でラップする
-*/
-.group:hover .card-text-invert {
-  background-color: #111827; /* gray-900 */
-  color: #ffffff;
-}
-.card-text-invert {
-  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/*
-  画像拡大ホバー
-  使い方: img に .card-image-zoom を付ける（スクロールで拡大解除）
+  card-image-zoom: 画像をゆっくり拡大
+  <div class="group overflow-hidden"><img class="card-image-zoom" /></div>
 */
 .card-image-zoom {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .group:hover .card-image-zoom {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 /*
-  カード全体のリフトアップ（影 + 微上昇）
+  card-lift: カード全体を微上昇（影は抑えめ）
+  ──重要── ユーザーが「クリックできる」と分かる最低限の動き
 */
 .card-lift {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
 }
 .card-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.12);
+}
+
+/*
+  card-reveal: ホバー時にテキストオーバーレイを表示
+  ── card-text-invert（黒反転）の代替。背景は変えず、情報を追加する ──
+  使い方:
+    <div class="group card-lift">
+      <div class="card-reveal-layer">クリックして詳しく見る →</div>
+    </div>
+*/
+.card-reveal-layer {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.group:hover .card-reveal-layer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*
+  card-border-action: ホバー時に左ボーダーが action 色に変わる
+  ── どのカードがフォーカスされているか、色で示す ──
+*/
+.card-border-action {
+  border-left: 3px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.card-border-action:hover {
+  border-left-color: var(--color-action);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

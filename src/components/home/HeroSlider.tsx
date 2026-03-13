@@ -144,63 +144,55 @@ export function HeroSlider() {
         </div>
       ))}
 
-      {/* ─── 背景マーキーテキスト（巨大タイポグラフィ） ────────── */}
-      <div
-        className="marquee-container absolute inset-0 flex items-center overflow-hidden pointer-events-none select-none"
-        aria-hidden="true"
-      >
-        <div className="marquee-track opacity-[0.06]" style={{ animationDuration: '35s' }}>
-          {Array.from({ length: 8 }, (_, i) => (
-            <span
-              key={i}
-              className="text-white font-black whitespace-nowrap px-8"
-              style={{ fontSize: 'clamp(80px, 15vw, 180px)' }}
-            >
-              BEYOND THE BLOCKS.
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* ─── コンテンツ（タイトル・ボタン）────────────────────── */}
+      {/*
+        視線フロー設計:
+          1. eyebrow（コミュニティ名） — 「どこのサイトか」を確認
+          2. h1（大見出し）           — 「何ができるか」を把握
+          3. subtitle                 — 「詳細を読む」
+          4. CTA ×2                  — 「行動する」（主CTA → Discord の順）
+        CTAは最大2つ。3つ並べると優先度が曖昧になるため「About」はナビに任せる。
+      */}
       <div className="relative h-full flex flex-col justify-end pb-20 sm:pb-24">
         <div className="site-container">
 
-          {/* サブタイトル — コミュニティ名表示 */}
-          <p className="text-teal-300 text-xs font-bold tracking-[0.3em] uppercase mb-5 opacity-90">
+          {/* 1. eyebrow — 細くてトラッキング広め */}
+          <p className="text-white/50 text-[11px] font-semibold tracking-[0.25em] uppercase mb-4">
             MAC — Minecraft 現代建築コミュニティ
           </p>
 
-          {/* メインタイトル（\n を <br /> に変換） */}
+          {/* 2. h1 — 強く大きく。2行目のみ白より明るい色で強調 */}
           <h1
-            className="font-black text-white leading-none mb-6"
-            style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
+            className="font-black text-white leading-[1.05] mb-5"
+            style={{ fontSize: 'clamp(2.4rem, 6.5vw, 5rem)' }}
           >
             {titleText.split('\n').map((line, i, arr) => (
               <span key={i}>
-                {i === 1 ? <span className="text-teal-400">{line}</span> : line}
+                {i === 1
+                  ? <span className="text-teal-300">{line}</span>
+                  : line}
                 {i < arr.length - 1 && <br />}
               </span>
             ))}
           </h1>
 
-          {/* サブタイトル */}
-          <p className="text-white/75 text-base sm:text-lg max-w-xl mb-10 leading-relaxed">
+          {/* 3. subtitle — 読めるが主役ではない（white/65） */}
+          <p className="text-white/65 text-sm sm:text-base max-w-lg mb-8 leading-relaxed">
             {subtitleText.split('\n').map((line, i) => (
               <span key={i}>{line}{i === 0 && <br />}</span>
             ))}
           </p>
 
-          {/* CTA ボタン群 */}
-          <div className="flex flex-wrap gap-3">
+          {/* 4. CTA — 主CTA（塗り） + Discord（Discord色） の2択のみ */}
+          <div className="flex flex-wrap items-center gap-3">
 
-            {/* スライドごとのメイン CTA */}
+            {/* 主CTA（スライドで設定。外部なら Discord ボタンと同じ扱い） */}
             {isExternal ? (
               <a
                 href={ctaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#5865F2] text-white font-bold px-6 py-3 rounded-full hover:bg-[#4752c4] transition-colors shadow-lg"
+                className="inline-flex items-center gap-2 bg-[#5865F2] text-white font-bold px-7 py-3 rounded-lg hover:bg-[#4752c4] transition-colors"
               >
                 <DiscordIcon />
                 {ctaLabel}
@@ -208,33 +200,25 @@ export function HeroSlider() {
             ) : (
               <Link
                 href={ctaUrl}
-                className="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-6 py-3 rounded-full hover:bg-teal-50 transition-colors shadow-lg"
+                className="inline-flex items-center gap-2 bg-sky-500 text-white font-bold px-7 py-3 rounded-lg hover:bg-sky-600 transition-colors"
               >
                 {ctaLabel}
-                <ArrowRight size={16} />
+                <ArrowRight size={15} />
               </Link>
             )}
 
-            {/* Discord 参加ボタン（常に表示） */}
+            {/* Discord ボタン（主CTAが Discord でない場合のみ表示） */}
             {ctaUrl !== DISCORD_URL && (
               <a
                 href={DISCORD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#5865F2] text-white font-bold px-6 py-3 rounded-full hover:bg-[#4752c4] transition-colors shadow-lg"
+                className="inline-flex items-center gap-2 bg-[#5865F2] text-white font-bold px-7 py-3 rounded-lg hover:bg-[#4752c4] transition-colors"
               >
                 <DiscordIcon />
-                Discordで参加
+                Discord で参加
               </a>
             )}
-
-            {/* コミュニティについてボタン（常に表示） */}
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 border-2 border-white/50 text-white font-bold px-6 py-3 rounded-full hover:bg-white/10 hover:border-white transition-colors"
-            >
-              コミュニティについて
-            </Link>
           </div>
         </div>
       </div>
