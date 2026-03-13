@@ -1,0 +1,186 @@
+import type { GalleryItem } from '@/types'
+
+export const galleryItems: GalleryItem[] = [
+  // torobo
+  {
+    id: 'torobo-01',
+    src: '/images/gallery/torobo/ken-01.jpg',
+    alt: 'とろぼ制建の駅前商業ビル',
+    title: '駅前商業ビル',
+    memberSlug: 'torobo',
+    citySlug: 'misosiru',
+    category: '建物',
+    tags: ['商業', '駅前'],
+    featured: true,
+    uploadedAt: '2025-10-01',
+  },
+  {
+    id: 'torobo-02',
+    src: '/images/gallery/torobo/ken-02.jpg',
+    alt: 'とろぼ制建の住宅街の風景',
+    title: '住宅街',
+    memberSlug: 'torobo',
+    citySlug: 'misosiru',
+    category: '風景',
+    tags: ['住宅', '郊外'],
+    featured: true,
+    uploadedAt: '2025-09-15',
+  },
+  {
+    id: 'torobo-03',
+    src: '/images/gallery/torobo/ken-03.jpg',
+    alt: 'とろぼ制建の高架橋',
+    title: '高架橋',
+    memberSlug: 'torobo',
+    citySlug: 'misosiru',
+    category: 'インフラ・土木',
+    tags: ['橋', '交通'],
+    featured: false,
+    uploadedAt: '2025-09-01',
+  },
+  {
+    id: 'torobo-04',
+    src: '/images/gallery/torobo/ken-04.jpg',
+    alt: 'とろぼ制建のショッピングモール内装',
+    title: 'ショッピングモール内装',
+    memberSlug: 'torobo',
+    citySlug: 'misosiru',
+    category: '内装',
+    tags: ['商業', 'インテリア'],
+    featured: false,
+    uploadedAt: '2025-08-20',
+  },
+  // hakka
+  {
+    id: 'hakka-01',
+    src: '/images/gallery/hakka/ken-01.jpg',
+    alt: '薄荷の田舎の小学校',
+    title: '田舎の小学校',
+    memberSlug: 'hakka',
+    citySlug: 'maikami',
+    category: '建物',
+    tags: ['教育', '田舎'],
+    featured: true,
+    uploadedAt: '2025-11-10',
+  },
+  {
+    id: 'hakka-02',
+    src: '/images/gallery/hakka/ken-02.jpg',
+    alt: '薄荷の田んぼと農村風景',
+    title: '田んぼと農村',
+    memberSlug: 'hakka',
+    citySlug: 'maikami',
+    category: '風景',
+    tags: ['農業', '自然'],
+    featured: true,
+    uploadedAt: '2025-10-25',
+  },
+  {
+    id: 'hakka-03',
+    src: '/images/gallery/hakka/ken-03.jpg',
+    alt: '薄荷の古い商店街',
+    title: '商店街',
+    memberSlug: 'hakka',
+    citySlug: 'maikami',
+    category: '都市再現',
+    tags: ['商店街', '昭和'],
+    featured: false,
+    uploadedAt: '2025-10-01',
+  },
+  {
+    id: 'hakka-04',
+    src: '/images/gallery/hakka/ken-04.jpg',
+    alt: '薄荷の神社',
+    title: '村の神社',
+    memberSlug: 'hakka',
+    citySlug: 'maikami',
+    category: '建物',
+    tags: ['神社', '伝統'],
+    featured: false,
+    uploadedAt: '2025-09-10',
+  },
+  // ingram
+  {
+    id: 'ingram-01',
+    src: '/images/gallery/ingram/ken-01.jpg',
+    alt: 'ingramの近未来ビル群',
+    title: '近未来ビル群',
+    memberSlug: 'ingram',
+    citySlug: 'kyokei',
+    category: '建物',
+    tags: ['高層', '近未来'],
+    featured: true,
+    uploadedAt: '2025-11-20',
+  },
+  {
+    id: 'ingram-02',
+    src: '/images/gallery/ingram/ken-02.jpg',
+    alt: 'ingramの夜の繁華街',
+    title: '夜の繁華街',
+    memberSlug: 'ingram',
+    citySlug: 'kyokei',
+    category: '都市再現',
+    tags: ['夜景', '繁華街'],
+    featured: true,
+    uploadedAt: '2025-11-05',
+  },
+  {
+    id: 'ingram-03',
+    src: '/images/gallery/ingram/ken-03.jpg',
+    alt: 'ingramの路地裏',
+    title: '路地裏',
+    memberSlug: 'ingram',
+    citySlug: 'kyokei',
+    category: '風景',
+    tags: ['路地', '密集'],
+    featured: false,
+    uploadedAt: '2025-10-15',
+  },
+  // hamster
+  {
+    id: 'hamster-01',
+    src: '/images/gallery/hamster/ken-01.jpg',
+    alt: 'hamsterの鉄道駅',
+    title: '鉄道駅',
+    memberSlug: 'hamster',
+    citySlug: 'misosiru',
+    category: 'インフラ・土木',
+    tags: ['鉄道', '交通'],
+    featured: false,
+    uploadedAt: '2025-10-30',
+  },
+  {
+    id: 'hamster-02',
+    src: '/images/gallery/hamster/ken-02.jpg',
+    alt: 'hamsterの幹線道路',
+    title: '幹線道路',
+    memberSlug: 'hamster',
+    citySlug: 'misosiru',
+    category: 'インフラ・土木',
+    tags: ['道路', '交通'],
+    featured: false,
+    uploadedAt: '2025-10-10',
+  },
+]
+
+export function getFeaturedGalleryItems(): GalleryItem[] {
+  return galleryItems.filter((g) => g.featured)
+}
+
+export function getGalleryItemsByMember(memberSlug: string): GalleryItem[] {
+  return galleryItems.filter((g) => g.memberSlug === memberSlug)
+}
+
+export function getGalleryItemsByCategory(category: string): GalleryItem[] {
+  return galleryItems.filter((g) => g.category === category)
+}
+
+export const GALLERY_CATEGORIES = [
+  '建物',
+  '風景',
+  '乗り物',
+  '内装',
+  'インフラ・土木',
+  '都市再現',
+  '現代建築勢',
+] as const

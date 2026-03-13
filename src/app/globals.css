@@ -1,13 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-noto), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -48,13 +49,20 @@
 }
 
 :root {
+  /* ─── ブランドカラー ───────────────────────────────────── */
+  --brand-primary: #0d9488;
+  --brand-primary-dark: #0f766e;
+  --brand-accent: #10b981;
+  --brand-surface: #f0fdfa;
+  --brand-text: #134e4a;
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(0.43 0.12 177);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -111,7 +119,7 @@
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
@@ -125,5 +133,219 @@
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
 }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   サイト共通ユーティリティ
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* コンテンツ幅のコンテナ */
+.site-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+}
+
+.text-brand  { color: var(--brand-primary); }
+.bg-brand    { background-color: var(--brand-primary); }
+.hover\:bg-brand-dark:hover { background-color: var(--brand-primary-dark); }
+
+/* 画像アスペクト比 */
+.aspect-gallery { aspect-ratio: 4 / 3; }
+.aspect-hero    { aspect-ratio: 16 / 9; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Marquee — 水平ループするテキストアニメーション
+   MarqueeStrip.tsx コンポーネントで使用
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* テキストを左方向へループ */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* テキストを右方向へループ（逆再生） */
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* テキストを2セット並べて途切れなくループさせる */
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-left 30s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-right 30s linear infinite;
+}
+
+/* ホバー時にアニメーションを一時停止 */
+.marquee-container:hover .marquee-track,
+.marquee-container:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Scroll Reveal — スクロール連動フェードイン
+   ScrollReveal.tsx コンポーネントで使用
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* 初期状態: 非表示（下にオフセット） */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 左からフェードイン */
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 右からフェードイン */
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 画面内に入ったら表示 */
+.scroll-reveal.is-visible,
+.scroll-reveal-left.is-visible,
+.scroll-reveal-right.is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Parallax Section — スクロール連動パララックス
+   ParallaxSection.tsx コンポーネントで使用
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* GPU レイヤー昇格でスクロールをスムーズにする */
+.parallax-layer {
+  will-change: transform;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Float / Drift アニメーション
+   常に「街が動いている」流動的な演出に使用
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ゆっくり上下に浮遊（Hero 装飾などに使用） */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ゆっくり左右に漂う */
+@keyframes drift-x {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(10px); }
+}
+
+/* ゆっくり拡大縮小（呼吸するような動き） */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.03); }
+}
+
+/* 回転しながら浮遊 */
+@keyframes float-rotate {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%       { transform: translateY(-8px) rotate(1deg); }
+  66%       { transform: translateY(-4px) rotate(-1deg); }
+}
+
+/* アニメーションクラス（speed variant 付き） */
+.animate-float-slow   { animation: float-y 6s ease-in-out infinite; }
+.animate-float-medium { animation: float-y 4s ease-in-out infinite; }
+.animate-drift-slow   { animation: drift-x 8s ease-in-out infinite; }
+.animate-breathe      { animation: breathe 5s ease-in-out infinite; }
+.animate-float-rotate { animation: float-rotate 7s ease-in-out infinite; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   カードホバースタイル
+   各カードコンポーネントで group クラスと組み合わせて使用
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/*
+  テキスト色反転ホバー
+  使い方: className="card-text-invert" を付けたブロックを
+          group クラスの親要素でラップする
+*/
+.group:hover .card-text-invert {
+  background-color: #111827; /* gray-900 */
+  color: #ffffff;
+}
+.card-text-invert {
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+  画像拡大ホバー
+  使い方: img に .card-image-zoom を付ける（スクロールで拡大解除）
+*/
+.card-image-zoom {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .card-image-zoom {
+  transform: scale(1.08);
+}
+
+/*
+  カード全体のリフトアップ（影 + 微上昇）
+*/
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   エディトリアル ギャラリーグリッド
+   トップページの作品プレビューで使用
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* 6枚の画像を不規則なグリッドで表示 */
+.gallery-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 180px 180px;
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .gallery-editorial-grid {
+    grid-template-rows: 240px 240px;
+    gap: 8px;
+  }
+}
+
+/* 最初の画像を 2列×2行 の大きなサイズに */
+.gallery-editorial-grid > :first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Note: line-clamp-2, line-clamp-3 etc. are built into Tailwind v4 */
