@@ -56,7 +56,8 @@ export default function Home() {
           ════════════════════════════════════════════════════ */}
       <section className="bg-slate-50 py-8 border-b border-slate-100">
         <div className="site-container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {/* grid-cols-2 で固定: 「見る」が左列の縦2行、「学ぶ」「参加する」が右列に縦積み */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
             {/* 「見る」— 主役カード: sm以上で縦2行を占有 */}
             <ScrollReveal className="sm:row-span-2 h-full">
